@@ -1,0 +1,19 @@
+api_users_create:
+  path: /v1/api/users
+  controller: App\Controller\UserController::create
+  methods: [POST]
+
+api_users_get:
+  path: /v1/api/users
+  controller: App\Controller\UserController::getUser
+  methods: [GET]
+
+api_users_update:
+  path: /v1/api/users
+  controller: App\Controller\UserController::update
+  methods: [PUT]
+
+api_users_delete:
+  path: /v1/api/users
+  controller: App\Controller\UserController::delete
+  methods: [DELETE]

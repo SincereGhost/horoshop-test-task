@@ -1,0 +1,21 @@
+security:
+  enable_authenticator_manager: true
+
+  providers:
+    users_in_memory:
+      memory: ~
+
+  firewalls:
+    dev:
+      pattern: ^/(_(profiler|wdt)|css|images|js)/
+      security: false
+
+    api:
+      pattern: ^/v1/api
+      stateless: true
+      custom_authenticators:
+        - App\Security\BearerTokenAuthenticator
+
+  access_control:
+    - { path: ^/v1/api/users$, roles: ROLE_ROOT, methods: [ DELETE ] }
+    - { path: ^/v1/api, roles: [ ROLE_ROOT, ROLE_USER ] }
